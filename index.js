@@ -16,7 +16,7 @@ class Logger {
     };
     const logFormat = process.env.LOG_FORMAT && formats[process.env.LOG_FORMAT] ? formats[process.env.LOG_FORMAT] : formats.json;
     const logLevel = process.env.LOG_LEVEL || 'verbose';
-    winston.configure({
+    const logger = winston.createLogger({
       format: logFormat,
       level: logLevel,
       transports: [
@@ -26,7 +26,8 @@ class Logger {
       ],
       exitOnError: false
     });
-    return winston;
+    logger.info = logger.info.bind(logger);
+    return logger;
   }
 }
 
